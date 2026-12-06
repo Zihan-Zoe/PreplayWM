@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PreplayWM: On-Manifold BVP Preplay for Frozen World Models</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 1020px; margin: 0 auto; padding: 32px 20px; color: #1e293b; line-height: 1.6; }
+    h1 { font-size: 2.0rem; line-height: 1.25; text-align: center; margin-bottom: 10px; }
+    .authors { text-align: center; font-size: 1.05rem; color: #475569; margin-bottom: 18px; }
+    .badges { text-align: center; margin-bottom: 28px; }
+    .btn { display: inline-block; padding: 8px 16px; margin: 4px; border-radius: 6px; background: #1f5aa6; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .btn.alt { background: #334155; }
+    .hero img, .fig img { width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.92rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: center; }
+    th { background: #f1f5f9; }
+    tr.hl { background: #fef2f2; font-weight: 700; color: #991b1b; }
+    pre { background: #f8fafc; border: 1px solid #cbd5e1; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; }
+    @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Don't Shoot from One End:<br>A Preplay Planner for Frozen JEPA World Models</h1>
+  <div class="authors">Preprint (Author List Forthcoming)</div>
+  <div class="badges">
+    <a class="btn" href="paper.pdf">Paper PDF (No Authors)</a>
+    <a class="btn alt" href="https://github.com/Zihan-Zoe/PreplayWM">GitHub Code (MIT)</a>
+    <a class="btn alt" href="https://huggingface.co/Zihan-Zoe/preplaywm-v1">HF Model (6 MB, MIT)</a>
+    <a class="btn alt" href="https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD">PreplayWM-OOD Dataset (13 Suites, &lt;1 MB, CC-BY-4.0)</a>
+  </div>
+
+  <div class="hero">
+    <img src="media/gif_teaser_4env_grid.gif" alt="PreplayWM 4-Env Comparison GIF">
+    <p><strong>Headline Result (100% Frozen Official JEPA Weights, Zero Retraining):</strong> Replacing single-end CEM shooting with gradient-free <strong>PREPLAY (<code>P=0</code>)</strong> lifts hard long-horizon detour success across all 4/4 official benchmarks from <strong>7.5% &rarr; 85.0%</strong> on frozen <code>LeWM</code> (<strong>~1,440&times; fewer world-model calls</strong>, 40&ndash;240 ms) and from <strong>18.5%/25.0% &rarr; 66.5%</strong> (+41.5 pp) when plugged zero-tuning onto independently trained frozen <code>INTACT</code> world models. Against invisible obstacles, it reaches <strong>66%</strong> on TwoRoom, <strong>42%</strong> on compound doorway+glass, and <strong>46%</strong> on Reacher.</p>
+  </div>
+
+  <h2>4/4 Official Frozen-Weight Summary (Unified <code>P=0</code>)</h2>
+  <div class="fig"><img src="media/teaser_4env_summary.png" alt="4-Env Summary"></div>
+  <table>
+    <tr><th>Official Benchmark</th><th>Suite 1A (CEM &rarr; Ours P=0)</th><th>Suite 1B Hard (CEM / INTACT &rarr; LeWM+Ours P=0)</th><th>Frozen INTACT (Native &rarr; INTACT+Ours P=0)</th><th>Zero-Label <code>err_q99</code> on Invisible Obstacles (P=0)</th></tr>
+    <tr><td><code>TwoRoom-v1</code> (2D Nav)</td><td>78% &rarr; <strong>100%</strong></td><td>0% / 4% &rarr; <strong>94%</strong> (100% at P=3)</td><td>4% &rarr; <strong>68%</strong></td><td>2% &rarr; <strong>66%</strong> (&minus;68% hits; Compound: 0% &rarr; <strong>42%</strong>)</td></tr>
+    <tr><td><code>Reacher-v0</code> (2D Arm)</td><td>84% &rarr; <strong>100%</strong></td><td>0% / 12% &rarr; <strong>100%</strong></td><td>12% &rarr; <strong>98%</strong></td><td>0% &rarr; <strong>46%</strong> (&minus;83% hits; CEM/INTACT+q99: 0%)</td></tr>
+    <tr><td><code>PushT-v1</code> (5D Contact)</td><td>88% &rarr; <strong>82%</strong> (92% at P=10)</td><td>4% / 34% &rarr; <strong>54%</strong> (40 ms)</td><td>34% &rarr; <strong>46%</strong></td><td>10% SR, <strong>&minus;64%</strong> glass-bar hits (31.2 &rarr; 11.1)</td></tr>
+    <tr><td><code>OGBCube-v0</code> (3D UR5e)</td><td>68% &rarr; <strong>100%</strong></td><td>26% / 56% &rarr; <strong>92%</strong> (51 mm)</td><td>52% (Grd) &rarr; <strong>54%</strong> (171&times;&darr; NFE)</td><td>0% SR, 25.5 hits (narrow corridor / expert-only limit)</td></tr>
+    <tr class="hl"><td>4-Env Macro Average</td><td>79.5% &rarr; 95.5%</td><td>7.5% / 25.0% &rarr; 85.0% (~1,440&times;&darr; NFE)</td><td>25.0% &rarr; 66.5% (+41.5 pp)</td><td>Zero labels, zero retraining</td></tr>
+  </table>
+
+  <h2>Per-Environment Animations (Suite 1B, 100% Frozen LeWM)</h2>
+  <div class="grid2">
+    <div class="fig"><img src="media/gif_1_tworoom_bvp_vs_cem.gif" alt="TwoRoom"></div>
+    <div class="fig"><img src="media/gif_2_reacher_bvp_vs_cem.gif" alt="Reacher"></div>
+    <div class="fig"><img src="media/gif_3_pusht_bvp_vs_cem.gif" alt="PushT"></div>
+    <div class="fig"><img src="media/gif_4_ogbcube_bvp_vs_cem.gif" alt="OGBCube"></div>
+  </div>
+
+  <h2>BibTeX</h2>
+  <pre>@misc{preplay2026,
+  title  = {Don't Shoot from One End: A Preplay Planner for Frozen JEPA World Models},
+  author = {PreplayWM Contributors},
+  year   = {2026},
+  note   = {Preprint, code, and 13-suite benchmark}
+}</pre>
+</body>
+</html>
