@@ -16,6 +16,14 @@
 2. **Coupled Zero-Label Online Surprise Replanning (`err_q99`)** unlocks emergent obstacle detouring under the same `P = 0` configuration (`TwoRoom` invisible wall `2%→66%` / `-68%` contacts, `TwoRoom` compound doorway+glass `0%→42%` / `-49%` contacts, `Reacher` invisible arc `0%→46%` / `-83%` contacts, `Reacher 2× damping 52%→60%`, `Push-T` invisible bar `-64%` contacts, `Cube 2.5× mass 90%` unchanged).
 3. **13 Audited Test Suites (`<1 MB`)**: 650 held-out long-horizon and OOD tasks across all four environments (no 250 GB HDF5 download required).
 
+### Summary of Results (Frozen `LeWM` & `INTACT`, Unified `P = 0`)
+
+![Summary of Results on Frozen World Models](docs/media/teaser_4env_summary.png)
+
+![All Nine OOD Suites Summary](docs/media/p1_ood_barchart_9suites.png)
+
+![Getting Around Invisible Obstacles](docs/media/p1_ood_trajs_4env_p0.png)
+
 ---
 
 ## Quickstart
