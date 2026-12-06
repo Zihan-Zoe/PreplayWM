@@ -78,7 +78,7 @@ However, in `RECOMMENDED_POLISH_STEPS` (`preplaywm.get_recommended_polish_steps(
 ---
 
 ## License & Third-Party Notice
-- Our code is **MIT Licensed** (`LICENSE`).
+- Our code is **MIT Licensed** ([`LICENSE`](LICENSE)).
 - Our 13 test suites are **CC-BY-4.0**.
 - Zero third-party weights, source code, or raw datasets are bundled; see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
