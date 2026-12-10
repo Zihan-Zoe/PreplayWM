@@ -1,12 +1,15 @@
 # PREPLAY: Don't Shoot from One End — A Preplay Planner for Frozen JEPA World Models
 
+**Zihan Jin, Yuehan Qin, Shawn Li, Defu Cao, Yue Zhao**  
+University of Southern California
+
 [![Paper: PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](docs/paper.pdf)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f5aa6.svg)](https://zihan-zoe.github.io/PreplayWM/)
 [![HF Model](https://img.shields.io/badge/HF%20Model-6%20MB-ff9d00.svg)](https://huggingface.co/Zihan-Zoe/preplaywm-v1)
 [![HF Dataset](https://img.shields.io/badge/HF%20Dataset-13%20Suites-009688.svg)](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-> **Preprint PDF (author list forthcoming):** [Download `docs/paper.pdf`](docs/paper.pdf) &nbsp;|&nbsp; **HF Model:** [`Zihan-Zoe/preplaywm-v1`](https://huggingface.co/Zihan-Zoe/preplaywm-v1) &nbsp;|&nbsp; **HF Benchmark:** [`Zihan-Zoe/PreplayWM-OOD`](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD)
+> **Preprint PDF:** [Download `docs/paper.pdf`](docs/paper.pdf) &nbsp;|&nbsp; **HF Model:** [`Zihan-Zoe/preplaywm-v1`](https://huggingface.co/Zihan-Zoe/preplaywm-v1) &nbsp;|&nbsp; **HF Benchmark:** [`Zihan-Zoe/PreplayWM-OOD`](https://huggingface.co/datasets/Zihan-Zoe/PreplayWM-OOD)
 
 ![PREPLAY 4-Env Comparison](docs/media/gif_teaser_4env_grid.gif)
 
@@ -91,4 +94,12 @@ However, in `RECOMMENDED_POLISH_STEPS` (`preplaywm.get_recommended_polish_steps(
 - Zero third-party weights, source code, or raw datasets are bundled; see [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
 ## Citation (BibTeX)
-*To be updated upon final author list and arXiv release.*
+```bibtex
+@misc{jin2026preplay,
+  title  = {Don't Shoot from One End: A Preplay Planner for Frozen {JEPA} World Models},
+  author = {Jin, Zihan and Qin, Yuehan and Li, Shawn and Cao, Defu and Zhao, Yue},
+  year   = {2026},
+  note   = {Preprint},
+  url    = {https://zihan-zoe.github.io/PreplayWM/}
+}
+```
