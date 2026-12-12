@@ -1,6 +1,6 @@
 # PREPLAY: Don't Shoot from One End — A Preplay Planner for Frozen JEPA World Models
 
-**Zihan Jin, Yuehan Qin, Shawn Li, Defu Cao, Yue Zhao**  
+**Zihan Jin, Shawn Li, Yuehan Qin, Defu Cao, Yue Zhao**  
 University of Southern California
 
 [![Paper: PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](docs/paper.pdf)
@@ -97,7 +97,7 @@ However, in `RECOMMENDED_POLISH_STEPS` (`preplaywm.get_recommended_polish_steps(
 ```bibtex
 @misc{jin2026preplay,
   title  = {Don't Shoot from One End: A Preplay Planner for Frozen {JEPA} World Models},
-  author = {Jin, Zihan and Qin, Yuehan and Li, Shawn and Cao, Defu and Zhao, Yue},
+  author = {Jin, Zihan and Li, Shawn and Qin, Yuehan and Cao, Defu and Zhao, Yue},
   year   = {2026},
   note   = {Preprint},
   url    = {https://zihan-zoe.github.io/PreplayWM/}
